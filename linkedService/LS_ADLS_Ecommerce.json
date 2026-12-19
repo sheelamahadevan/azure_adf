@@ -1,0 +1,15 @@
+{
+	"name": "LS_ADLS_Ecommerce",
+	"properties": {
+		"description": "ADLS Gen2 connection for E-Commerce project",
+		"annotations": [],
+		"type": "AzureBlobFS",
+		"typeProperties": {
+			"url": "https://adlsecommercedev.dfs.core.windows.net/"
+		},
+		"connectVia": {
+			"referenceName": "AutoResolveIntegrationRuntime",
+			"type": "IntegrationRuntimeReference"
+		}
+	}
+}
