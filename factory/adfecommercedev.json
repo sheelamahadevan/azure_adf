@@ -1,0 +1,16 @@
+{
+	"name": "adfecommercedev",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "eastus",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "30e7faff-c0c7-49c8-ae6d-44f44e3c93d6",
+		"tenantId": "1a1110c4-f9de-4824-842d-9da1c584c852"
+	}
+}
