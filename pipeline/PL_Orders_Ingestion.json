@@ -1,0 +1,59 @@
+{
+	"name": "PL_Orders_Ingestion",
+	"properties": {
+		"description": "Validate incoming Orders CSV files before ingestion",
+		"activities": [
+			{
+				"name": "GM_CheckOrdersFile",
+				"description": "Check whether the Orders CSV file exists",
+				"type": "GetMetadata",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"dataset": {
+						"referenceName": "DS_Orders_CSV",
+						"type": "DatasetReference",
+						"parameters": {
+							"pFolderPath": {
+								"value": "@pipeline().parameters.pFolderPath",
+								"type": "Expression"
+							},
+							"pFileName": {
+								"value": "@pipeline().parameters.pFileName",
+								"type": "Expression"
+							}
+						}
+					},
+					"fieldList": [
+						"exists"
+					],
+					"storeSettings": {
+						"type": "AzureBlobFSReadSettings",
+						"enablePartitionDiscovery": false
+					},
+					"formatSettings": {
+						"type": "DelimitedTextReadSettings"
+					}
+				}
+			}
+		],
+		"parameters": {
+			"pFolderPath": {
+				"type": "string",
+				"defaultValue": "orders"
+			},
+			"pFileName": {
+				"type": "string",
+				"defaultValue": "orders_2026_10_01.csv"
+			}
+		},
+		"annotations": []
+	}
+}
