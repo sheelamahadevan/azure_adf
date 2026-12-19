@@ -36,6 +36,7 @@
 					],
 					"storeSettings": {
 						"type": "AzureBlobFSReadSettings",
+						"recursive": true,
 						"enablePartitionDiscovery": false
 					},
 					"formatSettings": {
@@ -73,6 +74,198 @@
 								},
 								"errorCode": "FILE_NOT_FOUND"
 							}
+						}
+					],
+					"ifTrueActivities": [
+						{
+							"name": "CP_Orders_Landing_To_Bronze",
+							"description": "Copy Orders CSV from Landing to Bronze after validating that the source file exists.",
+							"type": "Copy",
+							"dependsOn": [],
+							"policy": {
+								"timeout": "0.12:00:00",
+								"retry": 2,
+								"retryIntervalInSeconds": 30,
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"source": {
+									"type": "DelimitedTextSource",
+									"storeSettings": {
+										"type": "AzureBlobFSReadSettings",
+										"recursive": false,
+										"enablePartitionDiscovery": false
+									},
+									"formatSettings": {
+										"type": "DelimitedTextReadSettings"
+									}
+								},
+								"sink": {
+									"type": "DelimitedTextSink",
+									"storeSettings": {
+										"type": "AzureBlobFSWriteSettings",
+										"copyBehavior": "PreserveHierarchy"
+									},
+									"formatSettings": {
+										"type": "DelimitedTextWriteSettings",
+										"quoteAllText": true,
+										"fileExtension": ".txt"
+									}
+								},
+								"enableStaging": false,
+								"translator": {
+									"type": "TabularTranslator",
+									"mappings": [
+										{
+											"source": {
+												"name": "OrderID",
+												"type": "String",
+												"physicalType": "String"
+											},
+											"sink": {
+												"name": "OrderID",
+												"type": "String",
+												"physicalType": "String"
+											}
+										},
+										{
+											"source": {
+												"name": "CustomerID",
+												"type": "String",
+												"physicalType": "String"
+											},
+											"sink": {
+												"name": "CustomerID",
+												"type": "String",
+												"physicalType": "String"
+											}
+										},
+										{
+											"source": {
+												"name": "ProductID",
+												"type": "String",
+												"physicalType": "String"
+											},
+											"sink": {
+												"name": "ProductID",
+												"type": "String",
+												"physicalType": "String"
+											}
+										},
+										{
+											"source": {
+												"name": "Quantity",
+												"type": "String",
+												"physicalType": "String"
+											},
+											"sink": {
+												"name": "Quantity",
+												"type": "String",
+												"physicalType": "String"
+											}
+										},
+										{
+											"source": {
+												"name": "UnitPrice",
+												"type": "String",
+												"physicalType": "String"
+											},
+											"sink": {
+												"name": "UnitPrice",
+												"type": "String",
+												"physicalType": "String"
+											}
+										},
+										{
+											"source": {
+												"name": "OrderAmount",
+												"type": "String",
+												"physicalType": "String"
+											},
+											"sink": {
+												"name": "OrderAmount",
+												"type": "String",
+												"physicalType": "String"
+											}
+										},
+										{
+											"source": {
+												"name": "OrderDate",
+												"type": "String",
+												"physicalType": "String"
+											},
+											"sink": {
+												"name": "OrderDate",
+												"type": "String",
+												"physicalType": "String"
+											}
+										},
+										{
+											"source": {
+												"name": "OrderStatus",
+												"type": "String",
+												"physicalType": "String"
+											},
+											"sink": {
+												"name": "OrderStatus",
+												"type": "String",
+												"physicalType": "String"
+											}
+										},
+										{
+											"source": {
+												"name": "ModifiedDate",
+												"type": "String",
+												"physicalType": "String"
+											},
+											"sink": {
+												"name": "ModifiedDate",
+												"type": "String",
+												"physicalType": "String"
+											}
+										}
+									],
+									"typeConversion": true,
+									"typeConversionSettings": {
+										"allowDataTruncation": true,
+										"treatBooleanAsNumber": false
+									}
+								}
+							},
+							"inputs": [
+								{
+									"referenceName": "DS_Orders_CSV",
+									"type": "DatasetReference",
+									"parameters": {
+										"pFolderPath": {
+											"value": "@pipeline().parameters.pFolderPath",
+											"type": "Expression"
+										},
+										"pFileName": {
+											"value": "@pipeline().parameters.pFileName",
+											"type": "Expression"
+										}
+									}
+								}
+							],
+							"outputs": [
+								{
+									"referenceName": "DS_Orders_Bronze_CSV",
+									"type": "DatasetReference",
+									"parameters": {
+										"pFolderPath": {
+											"value": "@pipeline().parameters.pFolderPath",
+											"type": "Expression"
+										},
+										"pFileName": {
+											"value": "@pipeline().parameters.pFileName",
+											"type": "Expression"
+										}
+									}
+								}
+							]
 						}
 					]
 				}
