@@ -42,6 +42,40 @@
 						"type": "DelimitedTextReadSettings"
 					}
 				}
+			},
+			{
+				"name": "IF_OrdersFileExists",
+				"type": "IfCondition",
+				"dependsOn": [
+					{
+						"activity": "GM_CheckOrdersFile",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"userProperties": [],
+				"typeProperties": {
+					"expression": {
+						"value": "@activity('GM_CheckOrdersFile').output.exists",
+						"type": "Expression"
+					},
+					"ifFalseActivities": [
+						{
+							"name": "FAIL_OrdersFileMissing",
+							"type": "Fail",
+							"dependsOn": [],
+							"userProperties": [],
+							"typeProperties": {
+								"message": {
+									"value": "@concat('Order file not found: landing/',pipeline().parameters.pFolderPath,'/',pipeline().parameters.pFileName)",
+									"type": "Expression"
+								},
+								"errorCode": "FILE_NOT_FOUND"
+							}
+						}
+					]
+				}
 			}
 		],
 		"parameters": {
