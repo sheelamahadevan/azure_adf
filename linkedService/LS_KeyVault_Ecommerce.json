@@ -1,0 +1,11 @@
+{
+	"name": "LS_KeyVault_Ecommerce",
+	"properties": {
+		"description": "Secure secret management for E-Commerce project",
+		"annotations": [],
+		"type": "AzureKeyVault",
+		"typeProperties": {
+			"baseUrl": "https://kv1-ecommerce-dev.vault.azure.net/"
+		}
+	}
+}
