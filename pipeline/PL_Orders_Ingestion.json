@@ -366,6 +366,78 @@
 								"referenceName": "LS_AzureSQL_Ecommerce",
 								"type": "LinkedServiceReference"
 							}
+						},
+						{
+							"name": "SP_LogCopyFailure",
+							"type": "SqlServerStoredProcedure",
+							"dependsOn": [
+								{
+									"activity": "CP_Orders_Landing_To_Bronze",
+									"dependencyConditions": [
+										"Failed"
+									]
+								}
+							],
+							"policy": {
+								"timeout": "0.12:00:00",
+								"retry": 0,
+								"retryIntervalInSeconds": 30,
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"storedProcedureName": "[dbo].[usp_InsertPipelineAudit]",
+								"storedProcedureParameters": {
+									"CopyDurationSeconds": {
+										"value": "0",
+										"type": "Int32"
+									},
+									"ErrorMessage": {
+										"value": {
+											"value": "@activity('CP_Orders_Landing_To_Bronze').error.message",
+											"type": "Expression"
+										},
+										"type": "String"
+									},
+									"PipelineName": {
+										"value": "",
+										"type": "String"
+									},
+									"PipelineRunID": {
+										"value": "",
+										"type": "String"
+									},
+									"RowsCopied": {
+										"value": "0",
+										"type": "Int64"
+									},
+									"SourceFileName": {
+										"value": "",
+										"type": "String"
+									},
+									"SourcePath": {
+										"value": "",
+										"type": "String"
+									},
+									"StartTime": {
+										"value": "",
+										"type": "DateTime"
+									},
+									"Status": {
+										"value": "Failed",
+										"type": "String"
+									},
+									"TargetPath": {
+										"value": "",
+										"type": "String"
+									}
+								}
+							},
+							"linkedServiceName": {
+								"referenceName": "LS_AzureSQL_Ecommerce",
+								"type": "LinkedServiceReference"
+							}
 						}
 					]
 				}
