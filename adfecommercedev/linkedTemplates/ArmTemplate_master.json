@@ -11,6 +11,10 @@
 			"type": "string",
 			"defaultValue": "https://adlsecommercedev.dfs.core.windows.net/"
 		},
+		"LS_KeyVault_Ecommerce_properties_typeProperties_baseUrl": {
+			"type": "string",
+			"defaultValue": "https://kv1-ecommerce-dev.vault.azure.net/"
+		},
 		"containerUri": {
 			"type": "string",
 			"metadata": "URI to storage account containing linked ARM templates"
@@ -37,6 +41,9 @@
 				"parameters": {
 					"factoryName": {
 						"value": "[parameters('factoryName')]"
+					},
+					"LS_KeyVault_Ecommerce_properties_typeProperties_baseUrl": {
+						"value": "[parameters('LS_KeyVault_Ecommerce_properties_typeProperties_baseUrl')]"
 					},
 					"LS_ADLS_Ecommerce_properties_typeProperties_url": {
 						"value": "[parameters('LS_ADLS_Ecommerce_properties_typeProperties_url')]"

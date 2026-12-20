@@ -7,6 +7,9 @@
 		},
 		"LS_ADLS_Ecommerce_properties_typeProperties_url": {
 			"value": "https://adlsecommercedev.dfs.core.windows.net/"
+		},
+		"LS_KeyVault_Ecommerce_properties_typeProperties_baseUrl": {
+			"value": "https://kv1-ecommerce-dev.vault.azure.net/"
 		}
 	}
 }

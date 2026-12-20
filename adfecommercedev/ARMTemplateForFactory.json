@@ -10,6 +10,10 @@
 		"LS_ADLS_Ecommerce_properties_typeProperties_url": {
 			"type": "string",
 			"defaultValue": "https://adlsecommercedev.dfs.core.windows.net/"
+		},
+		"LS_KeyVault_Ecommerce_properties_typeProperties_baseUrl": {
+			"type": "string",
+			"defaultValue": "https://kv1-ecommerce-dev.vault.azure.net/"
 		}
 	},
 	"variables": {
@@ -488,6 +492,20 @@
 			"type": "Microsoft.DataFactory/factories/managedVirtualNetworks",
 			"apiVersion": "2018-06-01",
 			"properties": {},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/LS_KeyVault_Ecommerce')]",
+			"type": "Microsoft.DataFactory/factories/linkedServices",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"description": "Secure secret management for E-Commerce project",
+				"annotations": [],
+				"type": "AzureKeyVault",
+				"typeProperties": {
+					"baseUrl": "[parameters('LS_KeyVault_Ecommerce_properties_typeProperties_baseUrl')]"
+				}
+			},
 			"dependsOn": []
 		}
 	]
