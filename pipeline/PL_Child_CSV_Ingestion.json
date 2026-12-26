@@ -1,0 +1,97 @@
+{
+	"name": "PL_Child_CSV_Ingestion",
+	"properties": {
+		"activities": [
+			{
+				"name": "CP_Dynamic_CSV_To_Bronze",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "DelimitedTextSource",
+						"storeSettings": {
+							"type": "AzureBlobFSReadSettings",
+							"recursive": true,
+							"enablePartitionDiscovery": false
+						},
+						"formatSettings": {
+							"type": "DelimitedTextReadSettings"
+						}
+					},
+					"sink": {
+						"type": "DelimitedTextSink",
+						"storeSettings": {
+							"type": "AzureBlobFSWriteSettings"
+						},
+						"formatSettings": {
+							"type": "DelimitedTextWriteSettings",
+							"quoteAllText": true,
+							"fileExtension": ".txt"
+						}
+					},
+					"enableStaging": false,
+					"translator": {
+						"type": "TabularTranslator",
+						"typeConversion": true,
+						"typeConversionSettings": {
+							"allowDataTruncation": true,
+							"treatBooleanAsNumber": false
+						}
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "DS_Landing_CSV_Dynamic",
+						"type": "DatasetReference",
+						"parameters": {
+							"pFolder": {
+								"value": "@first(split(pipeline().parameters.pSourceObject, '/'))",
+								"type": "Expression"
+							},
+							"pFile": {
+								"value": "@last(split(pipeline().parameters.pSourceObject,'/'))",
+								"type": "Expression"
+							}
+						}
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "DS_Bronze_CSV_Dynamic",
+						"type": "DatasetReference",
+						"parameters": {
+							"pFolder": {
+								"value": "@pipeline().parameters.pSinkFolder",
+								"type": "Expression"
+							},
+							"pFile": {
+								"value": "@pipeline().parameters.pSinkFileName",
+								"type": "Expression"
+							}
+						}
+					}
+				]
+			}
+		],
+		"parameters": {
+			"pSourceObject": {
+				"type": "string"
+			},
+			"pSinkFolder": {
+				"type": "string"
+			},
+			"pSinkFileName": {
+				"type": "string"
+			}
+		},
+		"annotations": []
+	}
+}

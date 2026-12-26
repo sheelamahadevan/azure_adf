@@ -1,0 +1,94 @@
+{
+	"name": "PL_Metadata_Driven_Ingestion",
+	"properties": {
+		"activities": [
+			{
+				"name": "LKP_GetActiveSources",
+				"type": "Lookup",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "AzureSqlSource",
+						"sqlReaderQuery": "SELECT\n    ConfigID,\n    SourceName,\n    SourceType,\n    SourceObject,\n    SinkFolder,\n    SinkFileName,\n    LoadType\nFROM dbo.IngestionConfig\nWHERE IsActive = 1\nORDER BY ConfigID;",
+						"queryTimeout": "02:00:00",
+						"partitionOption": "None"
+					},
+					"dataset": {
+						"referenceName": "DS_SQL_IngestionConfig",
+						"type": "DatasetReference"
+					},
+					"firstRowOnly": false
+				}
+			},
+			{
+				"name": "FE_ProcessSources",
+				"type": "ForEach",
+				"dependsOn": [
+					{
+						"activity": "LKP_GetActiveSources",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"userProperties": [],
+				"typeProperties": {
+					"items": {
+						"value": "@activity('LKP_GetActiveSources').output.value",
+						"type": "Expression"
+					},
+					"isSequential": true,
+					"activities": [
+						{
+							"name": "SW_SourceType",
+							"type": "Switch",
+							"dependsOn": [],
+							"userProperties": [],
+							"typeProperties": {
+								"on": {
+									"value": "@item().SourceType",
+									"type": "Expression"
+								},
+								"cases": [
+									{
+										"value": "CSV"
+									},
+									{
+										"value": "SQL"
+									},
+									{
+										"value": "REST"
+									},
+									{
+										"value": "EXCEL"
+									}
+								],
+								"defaultActivities": [
+									{
+										"name": "FAIL_UnsupportedSourceType",
+										"type": "Fail",
+										"dependsOn": [],
+										"userProperties": [],
+										"typeProperties": {
+											"message": "Unsupported source type in ingestion metadata.",
+											"errorCode": "INVALID_SOURCETYPE"
+										}
+									}
+								]
+							}
+						}
+					]
+				}
+			}
+		],
+		"annotations": []
+	}
+}
