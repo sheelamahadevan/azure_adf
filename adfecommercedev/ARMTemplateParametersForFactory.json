@@ -8,8 +8,20 @@
 		"LS_ADLS_Ecommerce_properties_typeProperties_url": {
 			"value": "https://adlsecommercedev.dfs.core.windows.net/"
 		},
+		"LS_AzureSQL_Ecommerce_properties_typeProperties_server": {
+			"value": "sqldb-ecommerce-dev.database.windows.net"
+		},
+		"LS_AzureSQL_Ecommerce_properties_typeProperties_database": {
+			"value": "sqldb-ecommerce-dev"
+		},
+		"LS_AzureSQL_Ecommerce_properties_typeProperties_userName": {
+			"value": "sqldb-ecommerce-dev"
+		},
 		"LS_KeyVault_Ecommerce_properties_typeProperties_baseUrl": {
 			"value": "https://kv1-ecommerce-dev.vault.azure.net/"
+		},
+		"LS_REST_Customers_properties_typeProperties_url": {
+			"value": "https://jsonplaceholder.typicode.com"
 		}
 	}
 }

@@ -11,9 +11,25 @@
 			"type": "string",
 			"defaultValue": "https://adlsecommercedev.dfs.core.windows.net/"
 		},
+		"LS_AzureSQL_Ecommerce_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "sqldb-ecommerce-dev.database.windows.net"
+		},
+		"LS_AzureSQL_Ecommerce_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "sqldb-ecommerce-dev"
+		},
+		"LS_AzureSQL_Ecommerce_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "sqldb-ecommerce-dev"
+		},
 		"LS_KeyVault_Ecommerce_properties_typeProperties_baseUrl": {
 			"type": "string",
 			"defaultValue": "https://kv1-ecommerce-dev.vault.azure.net/"
+		},
+		"LS_REST_Customers_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://jsonplaceholder.typicode.com"
 		},
 		"containerUri": {
 			"type": "string",
@@ -47,6 +63,18 @@
 					},
 					"LS_ADLS_Ecommerce_properties_typeProperties_url": {
 						"value": "[parameters('LS_ADLS_Ecommerce_properties_typeProperties_url')]"
+					},
+					"LS_AzureSQL_Ecommerce_properties_typeProperties_server": {
+						"value": "[parameters('LS_AzureSQL_Ecommerce_properties_typeProperties_server')]"
+					},
+					"LS_AzureSQL_Ecommerce_properties_typeProperties_database": {
+						"value": "[parameters('LS_AzureSQL_Ecommerce_properties_typeProperties_database')]"
+					},
+					"LS_AzureSQL_Ecommerce_properties_typeProperties_userName": {
+						"value": "[parameters('LS_AzureSQL_Ecommerce_properties_typeProperties_userName')]"
+					},
+					"LS_REST_Customers_properties_typeProperties_url": {
+						"value": "[parameters('LS_REST_Customers_properties_typeProperties_url')]"
 					}
 				}
 			},
