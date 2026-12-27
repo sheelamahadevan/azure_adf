@@ -198,7 +198,7 @@
 						},
 						"ErrorMessage": {
 							"value": {
-								"value": "@activity('CP_Dynamic_SQL_To_Bronze').error.message",
+								"value": "@activity('CP_Dynamic_Excel_To_Bronze').error.message",
 								"type": "Expression"
 							},
 							"type": "String"
