@@ -1,0 +1,23 @@
+{
+	"name": "DS_REST_Dynamic",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_REST_Customers",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"pRelativeURL": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "RestResource",
+		"typeProperties": {
+			"relativeUrl": {
+				"value": "@dataset().pRelativeURL",
+				"type": "Expression"
+			}
+		},
+		"schema": []
+	}
+}

@@ -59,16 +59,148 @@
 								},
 								"cases": [
 									{
-										"value": "CSV"
+										"value": "CSV",
+										"activities": [
+											{
+												"name": "EP_CSV_Ingestion",
+												"type": "ExecutePipeline",
+												"dependsOn": [],
+												"policy": {
+													"secureInput": false
+												},
+												"userProperties": [],
+												"typeProperties": {
+													"pipeline": {
+														"referenceName": "PL_Child_CSV_Ingestion",
+														"type": "PipelineReference"
+													},
+													"waitOnCompletion": true,
+													"parameters": {
+														"pSourceObject": {
+															"value": "@item().SourceObject",
+															"type": "Expression"
+														},
+														"pSinkFolder": {
+															"value": "@item().SinkFolder",
+															"type": "Expression"
+														},
+														"pSinkFileName": {
+															"value": "@item().SinkFileName",
+															"type": "Expression"
+														}
+													}
+												}
+											}
+										]
 									},
 									{
-										"value": "SQL"
+										"value": "SQL",
+										"activities": [
+											{
+												"name": "EP_SQL_Ingestion",
+												"type": "ExecutePipeline",
+												"dependsOn": [],
+												"policy": {
+													"secureInput": false
+												},
+												"userProperties": [],
+												"typeProperties": {
+													"pipeline": {
+														"referenceName": "PL_Child_SQL_Ingestion",
+														"type": "PipelineReference"
+													},
+													"waitOnCompletion": true,
+													"parameters": {
+														"pSourceObject": {
+															"value": "@item().SourceObject",
+															"type": "Expression"
+														},
+														"pSinkFolder": {
+															"value": "@item().SinkFolder",
+															"type": "Expression"
+														},
+														"pSinkFileName": {
+															"value": "@item().SinkFileName",
+															"type": "Expression"
+														}
+													}
+												}
+											}
+										]
 									},
 									{
-										"value": "REST"
+										"value": "REST",
+										"activities": [
+											{
+												"name": "EP_REST_Ingestion",
+												"type": "ExecutePipeline",
+												"dependsOn": [],
+												"policy": {
+													"secureInput": false
+												},
+												"userProperties": [],
+												"typeProperties": {
+													"pipeline": {
+														"referenceName": "PL_Child_REST_Ingestion",
+														"type": "PipelineReference"
+													},
+													"waitOnCompletion": true,
+													"parameters": {
+														"pSourceObject": {
+															"value": "@item().SourceObject",
+															"type": "Expression"
+														},
+														"pSinkFolder": {
+															"value": "@item().SinkFolder",
+															"type": "Expression"
+														},
+														"pSinkFileName": {
+															"value": "@item().SinkFileName",
+															"type": "Expression"
+														}
+													}
+												}
+											}
+										]
 									},
 									{
-										"value": "EXCEL"
+										"value": "EXCEL",
+										"activities": [
+											{
+												"name": "EP_Excel_Ingestion",
+												"type": "ExecutePipeline",
+												"dependsOn": [],
+												"policy": {
+													"secureInput": false
+												},
+												"userProperties": [],
+												"typeProperties": {
+													"pipeline": {
+														"referenceName": "PL_Child_Excel_Ingestion",
+														"type": "PipelineReference"
+													},
+													"waitOnCompletion": true,
+													"parameters": {
+														"pSourceObject": {
+															"value": "@item().SourceObject",
+															"type": "Expression"
+														},
+														"pSinkFolder": {
+															"value": "@item().SinkFolder",
+															"type": "Expression"
+														},
+														"pSinkFileName": {
+															"value": "@item().pSinkFileName",
+															"type": "Expression"
+														},
+														"pSheetName": {
+															"value": "@item().SheetName",
+															"type": "Expression"
+														}
+													}
+												}
+											}
+										]
 									}
 								],
 								"defaultActivities": [

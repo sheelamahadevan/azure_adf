@@ -90,6 +90,15 @@
 			},
 			"pSinkFileName": {
 				"type": "string"
+			},
+			"pConfigID": {
+				"type": "string"
+			},
+			"pSourceName": {
+				"type": "string"
+			},
+			"pSourceType": {
+				"type": "string"
 			}
 		},
 		"annotations": []
