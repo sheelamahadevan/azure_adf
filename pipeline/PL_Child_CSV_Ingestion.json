@@ -79,6 +79,184 @@
 						}
 					}
 				]
+			},
+			{
+				"name": "SP_LogSuccess",
+				"type": "SqlServerStoredProcedure",
+				"dependsOn": [
+					{
+						"activity": "CP_Dynamic_CSV_To_Bronze",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"storedProcedureName": "[dbo].[usp_LogIngestionAudit]",
+					"storedProcedureParameters": {
+						"ConfigID": {
+							"value": {
+								"value": "@pipeline().parameters.pConfigID",
+								"type": "Expression"
+							},
+							"type": "Int32"
+						},
+						"EndTime": {
+							"value": {
+								"value": "@utcNow()",
+								"type": "Expression"
+							},
+							"type": "DateTime"
+						},
+						"ErrorMessage": {
+							"value": "",
+							"type": "String"
+						},
+						"ExecutionStatus": {
+							"value": "Succeeded",
+							"type": "String"
+						},
+						"PipelineRunID": {
+							"value": {
+								"value": "@pipeline().RunId",
+								"type": "Expression"
+							},
+							"type": "String"
+						},
+						"SourceName": {
+							"value": {
+								"value": "@pipeline().parameters.pSourceName",
+								"type": "Expression"
+							},
+							"type": "String"
+						},
+						"SourceType": {
+							"value": {
+								"value": "@pipeline().parameters.pSourceType",
+								"type": "Expression"
+							},
+							"type": "String"
+						},
+						"StartTime": {
+							"value": {
+								"value": "@utcNow()",
+								"type": "Expression"
+							},
+							"type": "DateTime"
+						}
+					}
+				},
+				"linkedServiceName": {
+					"referenceName": "LS_AzureSQL_Ecommerce",
+					"type": "LinkedServiceReference"
+				}
+			},
+			{
+				"name": "SP_LogFailure",
+				"type": "SqlServerStoredProcedure",
+				"dependsOn": [
+					{
+						"activity": "CP_Dynamic_CSV_To_Bronze",
+						"dependencyConditions": [
+							"Failed"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"storedProcedureName": "[dbo].[usp_LogIngestionAudit]",
+					"storedProcedureParameters": {
+						"ConfigID": {
+							"value": {
+								"value": "@pipeline().parameters.pConfigID",
+								"type": "Expression"
+							},
+							"type": "Int32"
+						},
+						"EndTime": {
+							"value": {
+								"value": "@utcNow()",
+								"type": "Expression"
+							},
+							"type": "DateTime"
+						},
+						"ErrorMessage": {
+							"value": {
+								"value": "@activity('CP_Dynamic_SQL_To_Bronze').error.message",
+								"type": "Expression"
+							},
+							"type": "String"
+						},
+						"ExecutionStatus": {
+							"value": "Failed",
+							"type": "String"
+						},
+						"PipelineRunID": {
+							"value": {
+								"value": "@pipeline().RunId",
+								"type": "Expression"
+							},
+							"type": "String"
+						},
+						"SourceName": {
+							"value": {
+								"value": "@pipeline().parameters.pSourceName",
+								"type": "Expression"
+							},
+							"type": "String"
+						},
+						"SourceType": {
+							"value": {
+								"value": "@pipeline().parameters.pSourceType",
+								"type": "Expression"
+							},
+							"type": "String"
+						},
+						"StartTime": {
+							"value": {
+								"value": "@utcNow()",
+								"type": "Expression"
+							},
+							"type": "DateTime"
+						}
+					}
+				},
+				"linkedServiceName": {
+					"referenceName": "LS_AzureSQL_Ecommerce",
+					"type": "LinkedServiceReference"
+				}
+			},
+			{
+				"name": "Fail_Child_CSV_Ingestion",
+				"type": "Fail",
+				"dependsOn": [
+					{
+						"activity": "SP_LogFailure",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"userProperties": [],
+				"typeProperties": {
+					"message": "CSV Ingestion Failed",
+					"errorCode": "CSV_INGESTION_FAILURE"
+				}
 			}
 		],
 		"parameters": {
