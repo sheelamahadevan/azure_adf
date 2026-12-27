@@ -17,7 +17,7 @@
 				"typeProperties": {
 					"source": {
 						"type": "AzureSqlSource",
-						"sqlReaderQuery": "SELECT\n    ConfigID,\n    SourceName,\n    SourceType,\n    SourceObject,\n    SinkFolder,\n    SinkFileName,\n    LoadType\nFROM dbo.IngestionConfig\nWHERE IsActive = 1\nORDER BY ConfigID;",
+						"sqlReaderQuery": "SELECT\n    ConfigID,\n    SourceName,\n    SourceType,\n    SourceObject,\n    SinkFolder,\n    SinkFileName,\n    LoadType,\n    SheetName\nFROM dbo.IngestionConfig\nWHERE IsActive = 1\nORDER BY ConfigID;",
 						"queryTimeout": "02:00:00",
 						"partitionOption": "None"
 					},
@@ -87,6 +87,18 @@
 														"pSinkFileName": {
 															"value": "@item().SinkFileName",
 															"type": "Expression"
+														},
+														"pConfigID": {
+															"value": "@item().ConfigID",
+															"type": "Expression"
+														},
+														"pSourceName": {
+															"value": "@item().SourceName",
+															"type": "Expression"
+														},
+														"pSourceType": {
+															"value": "@item().SourceType",
+															"type": "Expression"
 														}
 													}
 												}
@@ -121,6 +133,18 @@
 														},
 														"pSinkFileName": {
 															"value": "@item().SinkFileName",
+															"type": "Expression"
+														},
+														"pConfigID": {
+															"value": "@item().ConfigID",
+															"type": "Expression"
+														},
+														"pSourceName": {
+															"value": "@item().SourceName",
+															"type": "Expression"
+														},
+														"pSourceType": {
+															"value": "@item().SourceType",
 															"type": "Expression"
 														}
 													}
@@ -157,6 +181,18 @@
 														"pSinkFileName": {
 															"value": "@item().SinkFileName",
 															"type": "Expression"
+														},
+														"pConfigID": {
+															"value": "@item().ConfigID",
+															"type": "Expression"
+														},
+														"pSourceName": {
+															"value": "@item().SourceName",
+															"type": "Expression"
+														},
+														"pSourceType": {
+															"value": "@item().SourceType",
+															"type": "Expression"
 														}
 													}
 												}
@@ -190,11 +226,23 @@
 															"type": "Expression"
 														},
 														"pSinkFileName": {
-															"value": "@item().pSinkFileName",
+															"value": "@item().SinkFileName",
 															"type": "Expression"
 														},
 														"pSheetName": {
 															"value": "@item().SheetName",
+															"type": "Expression"
+														},
+														"pConfigID": {
+															"value": "@item().ConfigID",
+															"type": "Expression"
+														},
+														"pSourceName": {
+															"value": "@item().SourceName",
+															"type": "Expression"
+														},
+														"pSourceType": {
+															"value": "@item().SourceType",
 															"type": "Expression"
 														}
 													}
